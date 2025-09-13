@@ -15,13 +15,13 @@
             android:summary="设置上下课时间"
             android:title="重新设置课时"
             app:iconSpaceReserved="false">
-            <intent android:action="com.ltz.scheduleassist.CUSTOM" />
+            <intent android:action="top.itning.yunshuclassschedule.CUSTOM" />
         </Preference>
         <Preference
             android:summary="备份或者分享课程数据"
             android:title="导入导出课程数据"
             app:iconSpaceReserved="false">
-            <intent android:action="com.ltz.scheduleassist.SHARE" />
+            <intent android:action="top.itning.yunshuclassschedule.SHARE" />
         </Preference>
         <EditTextPreference
             android:key="now_week_num"
@@ -182,7 +182,7 @@
         <Preference
             android:title="关于"
             app:iconSpaceReserved="false">
-            <intent android:action="com.ltz.scheduleassist.ABOUT" />
+            <intent android:action="top.itning.yunshuclassschedule.ABOUT" />
         </Preference>
     </PreferenceCategory>
 </PreferenceScreen>

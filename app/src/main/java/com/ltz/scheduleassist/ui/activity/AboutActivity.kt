@@ -1,0 +1,92 @@
+package com.ltz.scheduleassist.ui.activity
+
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Bundle
+import android.util.Log
+import android.view.MenuItem
+import androidx.annotation.CheckResult
+import androidx.annotation.NonNull
+import androidx.appcompat.app.AppCompatActivity
+import com.ltz.scheduleassist.databinding.ActivityAboutBinding
+import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.Subscribe
+import org.greenrobot.eventbus.ThreadMode
+import com.ltz.scheduleassist.R
+import com.ltz.scheduleassist.common.BaseActivity
+import com.ltz.scheduleassist.entity.EventEntity
+import com.ltz.scheduleassist.util.ThemeChangeUtil
+
+/**
+ * 关于
+ */
+class AboutActivity : BaseActivity() {
+    private lateinit var binding: ActivityAboutBinding
+    
+    override fun onCreate(savedInstanceState: Bundle?) {
+        ThemeChangeUtil.changeTheme(this)
+        super.onCreate(savedInstanceState)
+        binding = ActivityAboutBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        EventBus.getDefault().register(this)
+        initView()
+    }
+
+    private fun initView() {
+        Log.d(TAG, "init view")
+        //设置返回箭头
+        val supportActionBar = supportActionBar
+        if (supportActionBar != null) {
+            supportActionBar.setDisplayHomeAsUpEnabled(true)
+            supportActionBar.title = "关于"
+        }
+        binding.tvVersion.text = getPackageVersionName(this)
+        binding.cvHref.setOnClickListener { onCvHrefClicked() }
+    }
+
+    /**
+     * 获取当前应用版本
+     *
+     * @param appCompatActivity [AppCompatActivity]
+     * @return 版本信息
+     */
+    @CheckResult
+    private fun getPackageVersionName(@NonNull appCompatActivity: AppCompatActivity): String {
+        return try {
+            appCompatActivity.packageManager.getPackageInfo(appCompatActivity.packageName, 0).versionName
+        } catch (e: PackageManager.NameNotFoundException) {
+            Log.w("SplashActivity", "Package name not found:", e)
+            ""
+        }
+
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
+            android.R.id.home -> {
+                finish()
+            }
+        }
+        return super.onOptionsItemSelected(item)
+    }
+
+    override fun onDestroy() {
+        EventBus.getDefault().unregister(this)
+        super.onDestroy()
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    override fun onMessageEvent(eventEntity: EventEntity) {
+
+    }
+
+    private fun onCvHrefClicked() {
+        val uri = Uri.parse("https://www.baidu.com")
+        startActivity(Intent(Intent.ACTION_VIEW, uri))
+    }
+
+    companion object {
+        private const val TAG = "AboutActivity"
+    }
+}

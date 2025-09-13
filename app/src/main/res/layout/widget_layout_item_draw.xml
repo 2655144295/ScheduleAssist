@@ -58,7 +58,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical">
 
-            <com.ltz.scheduleassist.ui.view.RoundBackChange
+            <top.itning.yunshuclassschedule.ui.view.RoundBackChange
                 android:id="@+id/round"
                 android:layout_width="15dp"
                 android:layout_height="15dp"

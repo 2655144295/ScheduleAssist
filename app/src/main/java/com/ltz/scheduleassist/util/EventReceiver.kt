@@ -1,0 +1,13 @@
+package com.ltz.scheduleassist.util
+
+/**
+ * 事件接收
+ */
+interface EventReceiver {
+    /**
+     * 触发事件
+     *
+     * @return 已消费返回真
+     */
+    fun eventTrigger(): Boolean
+}

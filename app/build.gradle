@@ -10,7 +10,7 @@ android {
         enabled = true
     }
     defaultConfig {
-        applicationId "com.ltz.scheduleassist"
+        applicationId "top.itning.yunshuclassschedule"
         minSdkVersion 21
         targetSdkVersion 33
         versionCode 62
@@ -18,7 +18,7 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         javaCompileOptions {
             annotationProcessorOptions {
-                arguments = [eventBusIndex: 'com.ltz.scheduleassist.AppActivityIndex']
+                arguments = [eventBusIndex: 'top.itning.yunshuclassschedule.AppActivityIndex']
             }
         }
         resConfigs "zh", "en"
@@ -37,7 +37,7 @@ android {
     
     greendao {
         schemaVersion 1
-        daoPackage 'com.ltz.scheduleassist.common.db'
+        daoPackage 'top.itning.yunshuclassschedule.db'
         targetGenDir 'src/main/java'
     }
     bugly {
