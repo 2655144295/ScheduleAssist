@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#3F51B5</color>
+    <color name="colorPrimaryDark">#303F9F</color>
+    <color name="colorAccent">#FF4081</color>
+    
+    <!-- Material Design standard colors -->
+    <color name="teal_200">#80CBC4</color>
+    <color name="teal_700">#00796B</color>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="purple_200">#BB86FC</color>
+    <color name="purple_500">#6200EE</color>
+    <color name="purple_700">#3700B3</color>
+
+    <color name="nightThemeColorPrimary">#ff212121</color>
+    <color name="nightThemeColorPrimaryDark">#ff000000</color>
+    <color name="nightThemeColorAccent">#ff80cbc4</color>
+
+    <color name="class_color_1">#f1ff4949</color>
+    <color name="class_color_2">#f0ff6e6e</color>
+    <color name="class_color_3">#f0c992ff</color>
+    <color name="class_color_4">#f0c88f6e</color>
+    <color name="class_color_5">#ef6e73ff</color>
+    <color name="class_color_6">#f0ffaf49</color>
+    <color name="class_color_7">#edffb7b7</color>
+
+    <color name="color_progress">#b0bbfa</color>
+    <color name="color_progress_night">#f53e3e3e</color>
+
+    <color name="login_btn_color">#85C1D8</color>
+</resources>
